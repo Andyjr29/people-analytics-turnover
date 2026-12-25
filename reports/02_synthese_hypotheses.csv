@@ -1,0 +1,12 @@
+variable,statut,effet,mesure,q_value,lecture,feature_engineering
+JobRole,association confirmée,0.242,V de Cramér,1.5138649009278613e-14,max : Sales Representative (39.8%) ; attendu min 8,one-hot dans le Pipeline
+TotalWorkingYears,association confirmée,-0.312,delta de Cliff,8.114785022544401e-14,médiane partants 7 vs restants 10,proxy de l'âge : auditer
+MonthlyIncome,association confirmée,-0.311,delta de Cliff,8.114785022544401e-14,médiane partants 3202 vs restants 5204,ratio au marché / au niveau (référence apprise sur le train seul)
+OverTime,association confirmée,0.246,V de Cramér,4.247669701476196e-20,max : Yes (30.5%) ; attendu min 67,indicateur binaire ; levier what-if
+YearsAtCompany,association confirmée,-0.298,delta de Cliff,6.415621013904116e-13,médiane partants 3 vs restants 6,indicateur de nouvel arrivant
+Age,association confirmée,-0.269,delta de Cliff,9.724627138126454e-11,médiane partants 32 vs restants 36,"sensible : exclure du modèle, garder pour l'audit"
+MaritalStatus,association confirmée,0.177,V de Cramér,1.4858660237678448e-10,max : Single (25.5%) ; attendu min 53,"sensible : exclure du modèle, garder pour l'audit"
+BusinessTravel,association confirmée,0.128,V de Cramér,7.711844905118655e-6,max : Travel_Frequently (24.9%) ; attendu min 24,encodage ordinal
+DistanceFromHome,association confirmée,0.124,delta de Cliff,0.0029175019223323093,médiane partants 9 vs restants 7,numérique ou tranches
+Department,association confirmée,0.086,V de Cramér,0.004978167231927596,max : Sales (20.6%) ; attendu min 10,vérifier la redondance avec JobRole
+YearsSinceLastPromotion,association confirmée,-0.08,delta de Cliff,0.0411791057847264,médiane partants 1 vs restants 1,ratio / (YearsAtCompany + 1)
