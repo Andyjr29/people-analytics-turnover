@@ -1,0 +1,388 @@
+{
+  "data": {
+    "rows": 1470,
+    "market_source": "mock",
+    "dataset": "IBM HR (fictif)"
+  },
+  "features": [
+    "BusinessTravel",
+    "DailyRate",
+    "Department",
+    "DistanceFromHome",
+    "Education",
+    "EducationField",
+    "EnvironmentSatisfaction",
+    "HourlyRate",
+    "JobInvolvement",
+    "JobLevel",
+    "JobRole",
+    "JobSatisfaction",
+    "MonthlyIncome",
+    "MonthlyRate",
+    "NumCompaniesWorked",
+    "OverTime",
+    "PercentSalaryHike",
+    "PerformanceRating",
+    "RelationshipSatisfaction",
+    "StockOptionLevel",
+    "TotalWorkingYears",
+    "TrainingTimesLastYear",
+    "WorkLifeBalance",
+    "YearsAtCompany",
+    "YearsInCurrentRole",
+    "YearsSinceLastPromotion",
+    "YearsWithCurrManager",
+    "salary_to_market_ratio",
+    "income_per_year_exp",
+    "promo_stagnation_ratio",
+    "overtime_satisfaction_interaction",
+    "distance_tier"
+  ],
+  "selected_model": "logistic_regression",
+  "cv": {
+    "logistic_regression": {
+      "mean": {
+        "roc_auc": 0.825475972657378,
+        "pr_auc": 0.6097470770574503,
+        "f1": 0.49991912687837453,
+        "recall": 0.7368421052631579,
+        "precision": 0.3791155722200449,
+        "flagged_rate": 0.3146556076451496
+      },
+      "std": {
+        "roc_auc": 0.03440738699982673,
+        "pr_auc": 0.0637367699881753,
+        "f1": 0.011145883119769143,
+        "recall": 0.04923233403649924,
+        "precision": 0.013146938161788036,
+        "flagged_rate": 0.028746022969652434
+      }
+    },
+    "random_forest": {
+      "mean": {
+        "roc_auc": 0.8030663298763754,
+        "pr_auc": 0.5520213356543829,
+        "f1": 0.44189499171657953,
+        "recall": 0.3736842105263158,
+        "precision": 0.5594370541738962,
+        "flagged_rate": 0.10969347277316985
+      },
+      "std": {
+        "roc_auc": 0.041270360277991705,
+        "pr_auc": 0.06664454731154024,
+        "f1": 0.07623828921920364,
+        "recall": 0.0880694764772711,
+        "precision": 0.08494763162621832,
+        "flagged_rate": 0.03246097647125069
+      }
+    },
+    "hist_gradient_boosting": {
+      "mean": {
+        "roc_auc": 0.8089109097925554,
+        "pr_auc": 0.5512117437773729,
+        "f1": 0.5138352899662622,
+        "recall": 0.5105263157894737,
+        "precision": 0.5200757575757576,
+        "flagged_rate": 0.15902271907681215
+      },
+      "std": {
+        "roc_auc": 0.03342018755635696,
+        "pr_auc": 0.07475239890988236,
+        "f1": 0.07230628954452113,
+        "recall": 0.08025237201040479,
+        "precision": 0.073359781106068,
+        "flagged_rate": 0.01995121482398903
+      }
+    }
+  },
+  "comparison": [
+    {
+      "modele": "logistic_regression",
+      "cv_roc_auc": 0.825475972657378,
+      "cv_std": 0.03440738699982673,
+      "cv_pr_auc": 0.6097470770574503,
+      "test_roc_auc": 0.7967094495649927,
+      "test_pr_auc": 0.5958488909229571
+    },
+    {
+      "modele": "random_forest",
+      "cv_roc_auc": 0.8030663298763754,
+      "cv_std": 0.041270360277991705,
+      "cv_pr_auc": 0.5520213356543829,
+      "test_roc_auc": 0.7721595313980533,
+      "test_pr_auc": 0.4419587012485177
+    },
+    {
+      "modele": "hist_gradient_boosting",
+      "cv_roc_auc": 0.8089109097925554,
+      "cv_std": 0.03342018755635696,
+      "cv_pr_auc": 0.5512117437773729,
+      "test_roc_auc": 0.7566543199241967,
+      "test_pr_auc": 0.5048101534917565
+    }
+  ],
+  "threshold": 0.64,
+  "test": {
+    "roc_auc": 0.7967094495649927,
+    "pr_auc": 0.5958488909229571,
+    "f1": 0.5154639175257731,
+    "recall": 0.5319148936170213,
+    "precision": 0.5,
+    "flagged_rate": 0.17006802721088435,
+    "roc_auc_ci95": [
+      0.7194431809702351,
+      0.8684451661356166
+    ]
+  },
+  "target_roc_auc_met": false,
+  "scenario": {
+    "assumptions": {
+      "turnover_rate": 0.25,
+      "departure_cost": 50000,
+      "action_cost": 5000,
+      "success_rate": 0.3,
+      "headcount": 1000
+    },
+    "net_gain_eur": 950232.5781721077,
+    "turnover_after_pct": 21.01063829787234
+  },
+  "shap_importance": {
+    "YearsSinceLastPromotion": 0.36497262431478994,
+    "MonthlyIncome": 0.34382626814707373,
+    "EnvironmentSatisfaction": 0.34223190886147836,
+    "OverTime": 0.33840335604933286,
+    "NumCompaniesWorked": 0.3251851806830406,
+    "StockOptionLevel": 0.3247575290015408,
+    "TotalWorkingYears": 0.2747612815546089,
+    "JobRole": 0.2726270411055302,
+    "Department": 0.26507924273387085,
+    "YearsWithCurrManager": 0.2624400364076528,
+    "JobInvolvement": 0.24824311080033296,
+    "income_per_year_exp": 0.2364713819203212,
+    "overtime_satisfaction_interaction": 0.22299204851161827,
+    "DistanceFromHome": 0.21883594344421334,
+    "BusinessTravel": 0.21792834619647372
+  },
+  "fairness": {
+    "cv_train": [
+      {
+        "variable": "Gender",
+        "groupe": "Female",
+        "n": 472,
+        "departs": 71,
+        "selection_rate": 0.1949152542,
+        "tpr": 0.6478873239,
+        "fpr": 0.114713217,
+        "dp_diff": 0.014517527,
+        "dp_ratio": 0.9255187747,
+        "tpr_gap": 0.0260385844
+      },
+      {
+        "variable": "Gender",
+        "groupe": "Male",
+        "n": 704,
+        "departs": 119,
+        "selection_rate": 0.1803977273,
+        "tpr": 0.6218487395,
+        "fpr": 0.0905982906,
+        "dp_diff": 0.014517527,
+        "dp_ratio": 0.9255187747,
+        "tpr_gap": 0.0260385844
+      },
+      {
+        "variable": "Age",
+        "groupe": "18-29",
+        "n": 258,
+        "departs": 74,
+        "selection_rate": 0.3333333333,
+        "tpr": 0.7837837838,
+        "fpr": 0.152173913,
+        "dp_diff": 0.2470023981,
+        "dp_ratio": 0.2589928058,
+        "tpr_gap": 0.4504504505
+      },
+      {
+        "variable": "Age",
+        "groupe": "30-39",
+        "n": 497,
+        "departs": 75,
+        "selection_rate": 0.1670020121,
+        "tpr": 0.5866666667,
+        "fpr": 0.0924170616,
+        "dp_diff": 0.2470023981,
+        "dp_ratio": 0.2589928058,
+        "tpr_gap": 0.4504504505
+      },
+      {
+        "variable": "Age",
+        "groupe": "40-49",
+        "n": 282,
+        "departs": 26,
+        "selection_rate": 0.134751773,
+        "tpr": 0.5,
+        "fpr": 0.09765625,
+        "dp_diff": 0.2470023981,
+        "dp_ratio": 0.2589928058,
+        "tpr_gap": 0.4504504505
+      },
+      {
+        "variable": "Age",
+        "groupe": "50+",
+        "n": 139,
+        "departs": 15,
+        "selection_rate": 0.0863309353,
+        "tpr": 0.3333333333,
+        "fpr": 0.0564516129,
+        "dp_diff": 0.2470023981,
+        "dp_ratio": 0.2589928058,
+        "tpr_gap": 0.4504504505
+      },
+      {
+        "variable": "MaritalStatus",
+        "groupe": "Divorced",
+        "n": 263,
+        "departs": 29,
+        "selection_rate": 0.1558935361,
+        "tpr": 0.7586206897,
+        "fpr": 0.0811965812,
+        "dp_diff": 0.1553817893,
+        "dp_ratio": 0.4583419868,
+        "tpr_gap": 0.3192267503
+      },
+      {
+        "variable": "MaritalStatus",
+        "groupe": "Married",
+        "n": 540,
+        "departs": 66,
+        "selection_rate": 0.1314814815,
+        "tpr": 0.4393939394,
+        "fpr": 0.0886075949,
+        "dp_diff": 0.1553817893,
+        "dp_ratio": 0.4583419868,
+        "tpr_gap": 0.3192267503
+      },
+      {
+        "variable": "MaritalStatus",
+        "groupe": "Single",
+        "n": 373,
+        "departs": 95,
+        "selection_rate": 0.2868632708,
+        "tpr": 0.7263157895,
+        "fpr": 0.1366906475,
+        "dp_diff": 0.1553817893,
+        "dp_ratio": 0.4583419868,
+        "tpr_gap": 0.3192267503
+      }
+    ],
+    "test": [
+      {
+        "variable": "Gender",
+        "groupe": "Female",
+        "n": 116,
+        "departs": 16,
+        "selection_rate": 0.1982758621,
+        "tpr": 0.625,
+        "fpr": 0.13,
+        "dp_diff": 0.0465904688,
+        "dp_ratio": 0.7650219834,
+        "tpr_gap": 0.1411290323
+      },
+      {
+        "variable": "Gender",
+        "groupe": "Male",
+        "n": 178,
+        "departs": 31,
+        "selection_rate": 0.1516853933,
+        "tpr": 0.4838709677,
+        "fpr": 0.0816326531,
+        "dp_diff": 0.0465904688,
+        "dp_ratio": 0.7650219834,
+        "tpr_gap": 0.1411290323
+      },
+      {
+        "variable": "Age",
+        "groupe": "18-29",
+        "n": 68,
+        "departs": 17,
+        "selection_rate": 0.3088235294,
+        "tpr": 0.5882352941,
+        "fpr": 0.2156862745,
+        "dp_diff": 0.2205882353,
+        "dp_ratio": 0.2857142857,
+        "tpr_gap": 0.4642857143
+      },
+      {
+        "variable": "Age",
+        "groupe": "30-39",
+        "n": 125,
+        "departs": 14,
+        "selection_rate": 0.152,
+        "tpr": 0.7142857143,
+        "fpr": 0.0810810811,
+        "dp_diff": 0.2205882353,
+        "dp_ratio": 0.2857142857,
+        "tpr_gap": 0.4642857143
+      },
+      {
+        "variable": "Age",
+        "groupe": "40-49",
+        "n": 67,
+        "departs": 8,
+        "selection_rate": 0.1044776119,
+        "tpr": 0.375,
+        "fpr": 0.0677966102,
+        "dp_diff": 0.2205882353,
+        "dp_ratio": 0.2857142857,
+        "tpr_gap": 0.4642857143
+      },
+      {
+        "variable": "Age",
+        "groupe": "50+",
+        "n": 34,
+        "departs": 8,
+        "selection_rate": 0.0882352941,
+        "tpr": 0.25,
+        "fpr": 0.0384615385,
+        "dp_diff": 0.2205882353,
+        "dp_ratio": 0.2857142857,
+        "tpr_gap": 0.4642857143
+      },
+      {
+        "variable": "MaritalStatus",
+        "groupe": "Divorced",
+        "n": 64,
+        "departs": 4,
+        "selection_rate": 0.09375,
+        "tpr": 0.75,
+        "fpr": 0.05,
+        "dp_diff": 0.2052190722,
+        "dp_ratio": 0.3135775862,
+        "tpr_gap": 0.3055555556
+      },
+      {
+        "variable": "MaritalStatus",
+        "groupe": "Married",
+        "n": 133,
+        "departs": 18,
+        "selection_rate": 0.1127819549,
+        "tpr": 0.4444444444,
+        "fpr": 0.0608695652,
+        "dp_diff": 0.2052190722,
+        "dp_ratio": 0.3135775862,
+        "tpr_gap": 0.3055555556
+      },
+      {
+        "variable": "MaritalStatus",
+        "groupe": "Single",
+        "n": 97,
+        "departs": 25,
+        "selection_rate": 0.2989690722,
+        "tpr": 0.56,
+        "fpr": 0.2083333333,
+        "dp_diff": 0.2052190722,
+        "dp_ratio": 0.3135775862,
+        "tpr_gap": 0.3055555556
+      }
+    ]
+  }
+}
