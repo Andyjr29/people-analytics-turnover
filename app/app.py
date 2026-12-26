@@ -1,3 +1,4 @@
+# ruff: noqa: E402
 """Dashboard RH : risque d'attrition, explications, what-if et équité."""
 import json
 import os
@@ -13,11 +14,11 @@ import pandas as pd
 import plotly.express as px
 import polars as pl
 import streamlit as st
-
 from simulator import apply_actions, prepare, to_probability
+
 from src.explain import shap_by_feature
-from src.optimize import calibrated, engineer, load_model
 from src.modeling import build_pipeline, candidate_models, split_data
+from src.optimize import calibrated, engineer, load_model
 
 DATA_PATH = ROOT / "data" / "hr_enriched.parquet"
 METRICS_PATH = ROOT / "reports" / "metrics_summary.json"
