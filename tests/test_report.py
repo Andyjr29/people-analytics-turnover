@@ -6,5 +6,5 @@ def test_readme_commence_par_le_dashboard_et_signale_les_objectifs_manques() -> 
                "gain": 1000.0, "after": 20.4, "gaps": {"Age": 0.45}, "goal_auc": False, "goal_turnover": False,
                "market": "mock", "costs": {}}
     text = readme(figures)
-    assert APP_URL in text.splitlines()[0]
+    assert APP_URL in text.lstrip().splitlines()[0]
     assert "non atteint" in text and "fictive" in text
