@@ -81,7 +81,7 @@ Hypothèses : turnover {c['turnover_rate']:.0%}, {_fr(c['departure_cost'])} € 
 
 
 def readme(k: dict) -> str:
-    return f"""**Dashboard en ligne : {APP_URL}**
+    return f"""
 
 [![Application Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://people-analytics-turnover-by-msja.streamlit.app/)
 
