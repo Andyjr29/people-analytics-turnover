@@ -1,5 +1,3 @@
-**Dashboard en ligne : https://people-analytics-turnover-by-msja.streamlit.app/**
-
 [![Application Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://people-analytics-turnover-by-msja.streamlit.app/)
 
 # People Analytics : prédiction du turnover
