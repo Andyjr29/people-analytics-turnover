@@ -1,0 +1,20 @@
+[project]
+name = "people-analytics-turnover"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "streamlit>=1.50", "polars>=1.0", "pandas>=2.0", "numpy", "pyarrow", "duckdb", "scipy",
+  "scikit-learn>=1.5", "shap>=0.45", "plotly>=5.20", "requests", "kaggle",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "app"]
+testpaths = ["tests", "app"]

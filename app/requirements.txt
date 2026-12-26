@@ -1,0 +1,10 @@
+streamlit>=1.50
+polars>=1.0
+pandas>=2.0
+numpy
+pyarrow
+scikit-learn>=1.5
+shap>=0.45
+plotly>=5.20
+requests
+kaggle
