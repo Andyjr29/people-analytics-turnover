@@ -1,0 +1,85 @@
+{
+  "leaderboard": [
+    {
+      "modele": "logistic_regression",
+      "variables": "enriched",
+      "cv_roc_auc": 0.8429881232846768,
+      "cv_std": 0.02275652574724063,
+      "cv_pr_auc": 0.6536360895102218,
+      "hausse_apres_augmentation": 0.0
+    },
+    {
+      "modele": "logistic_regression",
+      "variables": "base",
+      "cv_roc_auc": 0.8391317665028591,
+      "cv_std": 0.028616944623810505,
+      "cv_pr_auc": 0.6510597638041209,
+      "hausse_apres_augmentation": 0.407312925170068
+    },
+    {
+      "modele": "logistic_regression",
+      "variables": "compact",
+      "cv_roc_auc": 0.8365610418909911,
+      "cv_std": 0.02498336816432086,
+      "cv_pr_auc": 0.631620967040863,
+      "hausse_apres_augmentation": 0.0
+    },
+    {
+      "modele": "hist_gradient_boosting",
+      "variables": "enriched",
+      "cv_roc_auc": 0.8162356938338771,
+      "cv_std": 0.02386943026697429,
+      "cv_pr_auc": 0.5857031149683396,
+      "hausse_apres_augmentation": 0.0
+    },
+    {
+      "modele": "hist_gradient_boosting",
+      "variables": "base",
+      "cv_roc_auc": 0.8161037303302866,
+      "cv_std": 0.0355502909650523,
+      "cv_pr_auc": 0.5835104680342056,
+      "hausse_apres_augmentation": 0.4897959183673469
+    },
+    {
+      "modele": "random_forest",
+      "variables": "enriched",
+      "cv_roc_auc": 0.8130305189215153,
+      "cv_std": 0.03913202091459249,
+      "cv_pr_auc": 0.5713716599040711,
+      "hausse_apres_augmentation": 0.5544217687074829
+    },
+    {
+      "modele": "hist_gradient_boosting",
+      "variables": "compact",
+      "cv_roc_auc": 0.807937780152581,
+      "cv_std": 0.05302506830079404,
+      "cv_pr_auc": 0.5677855884966976,
+      "hausse_apres_augmentation": 0.0
+    },
+    {
+      "modele": "random_forest",
+      "variables": "compact",
+      "cv_roc_auc": 0.8059093472799056,
+      "cv_std": 0.04591702585558905,
+      "cv_pr_auc": 0.5540467760516382,
+      "hausse_apres_augmentation": 0.5348639455782312
+    },
+    {
+      "modele": "random_forest",
+      "variables": "base",
+      "cv_roc_auc": 0.7980805921895956,
+      "cv_std": 0.03960797985921892,
+      "cv_pr_auc": 0.5367773381315908,
+      "hausse_apres_augmentation": 0.5289115646258503
+    }
+  ],
+  "blend_cv_roc_auc": 0.8360657064904993,
+  "nested_cv_roc_auc": 0.8420268676613855,
+  "checks": {
+    "performance_non_inferieure": true,
+    "salaire_coherent": true,
+    "equite_non_degradee": true
+  },
+  "promoted": true,
+  "target_roc_auc_met": false
+}

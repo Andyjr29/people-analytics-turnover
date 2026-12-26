@@ -8,6 +8,9 @@ from sklearn.pipeline import Pipeline
 def shap_by_feature(pipeline: Pipeline, X_background: pd.DataFrame, X: pd.DataFrame) -> pd.DataFrame:
     """Valeurs SHAP de la classe 'départ', re-agrégées par variable d'origine."""
     prep, model = pipeline.named_steps["prep"], pipeline.named_steps["model"]
+    if "features" in pipeline.named_steps:
+        step = pipeline.named_steps["features"]
+        X, X_background = step.transform(X), step.transform(X_background)
     Z, background = prep.transform(X), prep.transform(X_background)
     if hasattr(model, "coef_"):
         values = shap.LinearExplainer(model, background).shap_values(Z)

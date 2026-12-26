@@ -16,6 +16,7 @@ import streamlit as st
 
 from simulator import apply_actions, prepare, to_probability
 from src.explain import shap_by_feature
+from src.optimize import calibrated, engineer, load_model
 from src.modeling import build_pipeline, candidate_models, split_data
 
 DATA_PATH = ROOT / "data" / "hr_enriched.parquet"
@@ -71,11 +72,14 @@ data = load_data()
 if data is None:
     st.stop()
 
-model, X_train, X = train(data, metrics["selected_model"])
+model, X_train, X = st.cache_resource(load_model)(data, metrics)
+calibration = metrics.get("calibration")
+def as_probability(s):
+    return calibrated(s, calibration, turnover) if calibration else to_probability(s, turnover)
 scenario, assumptions = metrics["scenario"], metrics["scenario"]["assumptions"]
 turnover, cost, threshold = assumptions["turnover_rate"], assumptions["departure_cost"], metrics["threshold"]
 score = pd.Series(model.predict_proba(X)[:, 1], index=X.index)
-proba = pd.Series(to_probability(score, turnover), index=X.index)
+proba = pd.Series(as_probability(score), index=X.index)
 
 k1, k2, k3, k4, k5 = st.columns(5)
 k1.metric("Turnover actuel", f"{turnover:.0%}")
@@ -109,7 +113,8 @@ with tab_risk:
         selected = st.selectbox("Expliquer le profil", table.index)
         contributions = shap_by_feature(model, X_train, X.loc[[selected]]).iloc[0]
         top = contributions.reindex(contributions.abs().sort_values(ascending=False).index).head(10)[::-1]
-        labels = [f"{name} = {X.loc[selected, name]}" for name in top.index]
+        row = engineer(X.loc[[selected]], metrics.get("model", {}).get("variant", "base")).iloc[0]
+        labels = [f"{name} = {row[name]}" for name in top.index]
         fig = px.bar(x=top.values, y=labels, orientation="h", title="SHAP local (log-odds, non causal)",
                      labels={"x": "Contribution au score", "y": ""})
         st.plotly_chart(fig, width="stretch")
@@ -133,7 +138,7 @@ with tab_sim:
     changed = apply_actions(base, salary_pct=salary_pct, no_overtime=no_overtime,
                             promotion=promotion, mobility=mobility)
     new_score = model.predict_proba(changed[X.columns])[:, 1]
-    new_proba = to_probability(new_score, turnover)
+    new_proba = as_probability(new_score)
     delta = proba.loc[ids].to_numpy() - new_proba
     modified = (changed[X.columns] != base[X.columns]).any(axis=1)
 
@@ -144,7 +149,7 @@ with tab_sim:
     ratio = changed["salary_to_market_ratio"].mean()
     m3.metric("Salaire / marché (moyen)", f"{ratio:.2f}", help=f"Source : {data['market_source'].iloc[0]}")
 
-    if salary_pct or mobility:
+    if mobility or (salary_pct and not metrics.get("salary_monotone", False)):
         st.error("Salaire et mobilité : réponse du modèle non fiable (elle peut augmenter le risque). "
                  "Aucun gain n'est calculé ; tester ces leviers par une expérimentation RH.")
     else:
